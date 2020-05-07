@@ -35,13 +35,13 @@ From Wikipedia 번역
 ```
 Initialize-state
 while(true){
-&nbsp;$nbsp; options = option_generator(event_queue)
-&nbsp;$nbsp; selected-options = deliberate(options)
-&nbsp;&nbsp; update-intentions(selected-options)
-&nbsp;&nbsp; execute()
-&nbsp;&nbsp; get-new-external_events()
-&nbsp;&nbsp; drop-unsuccessful-attitudes()
-&nbsp;&nbsp; drop-impossible-attitudes()
+   options = option_generator(event_queue)
+   selected-options = deliberate(options)
+   update-intentions(selected-options)
+   execute()
+   get-new-external_events()
+   drop-unsuccessful-attitudes()
+   drop-impossible-attitudes()
 }
 ```
 
