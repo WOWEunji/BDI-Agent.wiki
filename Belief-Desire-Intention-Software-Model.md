@@ -29,3 +29,28 @@ From Wikipedia 번역
 * Plans : 계획은 에이전트가 하나 이상의 의도를 달성하기 위해 수행 할 수 있는 일련의 동작이다. 계획에는 다른 계획이 포함 될 수 있다.
 
 * Events : 이벤트는 Beliefs를 업데이트하거나 계획을 바꾸거나 목표를 수정 할 수 있따. 이벤트는 외부에서 생성되어 센서 또는 통합 시스템에 의해 수신 될 수 있따. 또한 분리된 업데이트 또는 활동 계획을 트리거 하기 위해 내부적으로 이벤트가 수행 될 수 있다.
+
+### BDI Interpreter
+
+```
+Initialize-state
+while(true){
+&nbsp;$nbsp; options = option_generator(event_queue)
+&nbsp;$nbsp; selected-options = deliberate(options)
+&nbsp;&nbsp; update-intentions(selected-options)
+&nbsp;&nbsp; execute()
+&nbsp;&nbsp; get-new-external_events()
+&nbsp;&nbsp; drop-unsuccessful-attitudes()
+&nbsp;&nbsp; drop-impossible-attitudes()
+}
+```
+
+### Limitations and criticisms
+
+BDI 소프트웨어 모델은 단일 에이전트에 대한 추론 아키텍쳐이다. BDI 모델에 대한 제약 사항은 다음과 같다.
+
+* Learning(학습) : BDI 에이전트는 아키텍처 내에서 과거의 행동으로부터 배우고 새로운 상황에 적응 할 수 있는 특정 매커니즘이 존재 하지 않는다.
+* Three attitudes : 고전적인 의사 결정 이론가들과 계획 연구자들은 (Belief, Desire, Intention)을 모두 가지 필요가 있는지에 대한 의문과 distributed AI 연구자들은 (Belief, Desire, Intention)이 충분한지에 대해 의문을 제기한다.
+* Logics : BDI는 공리화와 효율적으로 계산할 수 없으므로 BDI의 기초가 된다고 주장하는 multi-modal logics(다중 모달 로직)과는 관계가 없다.
+* Multiple agents : BDI 모델은 다른 에이전트와의 상호 작용 및 멀티 에이전트 시스템에 통합하기 위한 메커니즘을 명시적으로 설명하지 않는다.
+
